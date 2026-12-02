@@ -1,11 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":timezone(Europe/Berlin)"],
+  "extends": [
+    "config:recommended",
+    ":timezone(Europe/Berlin)",
+    ":semanticCommitTypeAll(chore)"
+  ],
   "schedule": ["before 6am on monday"],
   "packageRules": [
     {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "javascript dependencies"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "semanticCommitType": "ci"
+    },
+    {
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "docker"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/knotum/**"],
+      "enabled": false
+    },
+    {
       "matchDepNames": ["pnpm"],
       "matchDepTypes": ["packageManager"],
+      "groupName": "pnpm",
       "automerge": true
     }
   ]
