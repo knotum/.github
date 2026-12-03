@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
+    "customManagers:githubActionsVersions",
     "security:minimumReleaseAgePypi",
     ":timezone(Europe/Berlin)",
     ":semanticCommitTypeAll(chore)"
@@ -34,6 +35,13 @@
       "matchDepTypes": ["packageManager"],
       "groupName": "pnpm",
       "automerge": true
+    },
+    {
+      "description": "The config validator in this repo's workflow: its own PR runs the new version against renovate.json",
+      "matchDepNames": ["renovate"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeStrategy": "squash"
     }
   ]
 }
