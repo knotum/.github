@@ -42,6 +42,12 @@
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "automergeStrategy": "squash"
+    },
+    {
+      "description": "pnpm overrides with a version selector (name@<x) pin a patched transitive version until its parent ships it; an update would force every consumer onto the new version",
+      "matchDepTypes": ["pnpm-workspace.overrides"],
+      "matchDepNames": ["/^.+@/"],
+      "enabled": false
     }
   ]
 }
