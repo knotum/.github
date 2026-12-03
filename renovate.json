@@ -10,6 +10,14 @@
   "ignorePresets": [":pinDevDependencies"],
   "schedule": ["before 6am on monday"],
   "postUpdateOptions": ["pnpmDedupe"],
+  "hostRules": [
+    {
+      "description": "Tag lookups of the private knotum/core (the git dependency of api and bot) need a token that reads it; KNOTUM_READ_TOKEN is the org secret in the Mend portal. GitHub's tag lookups share one GraphQL endpoint, so the rule covers every github-tags lookup.",
+      "hostType": "github-tags",
+      "matchHost": "api.github.com",
+      "token": "{{ secrets.KNOTUM_READ_TOKEN }}"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["npm"],
