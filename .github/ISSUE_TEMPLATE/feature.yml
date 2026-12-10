@@ -20,7 +20,7 @@ body:
       label: Links
       description: >-
         The roadmap section, the specs (a link to the spec PR while it is not merged) and the ids of the mockups.
-      value: |
+      placeholder: |
         - Roadmap:
         - Specs:
         - Mockups:

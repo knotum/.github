@@ -1,5 +1,5 @@
 name: Task
-description: One slice of a merged spec, built by one pull request.
+description: One slice of a merged spec, built by one pull request - or a stack, if it outgrows one review.
 type: Task
 body:
   - type: markdown
