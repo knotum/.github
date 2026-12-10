@@ -1,0 +1,33 @@
+name: Bug
+description: Something that does not work as its spec or contract says.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This repository is public. Use synthetic data only: no names, e-mail addresses, invoices or other details
+        of students, families or tutors, and no secrets, tokens or environment values.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+      description: The observed behaviour, with the error message or the response if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: The expected behaviour, and the spec, contract or test that says so, if one does.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest way to see it, with synthetic data.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The released version, or the commit or branch it was seen on.

@@ -1,0 +1,2 @@
+# Every issue starts from a form, so that it has its type: a blank issue has none, and GitHub cannot require one.
+blank_issues_enabled: false
