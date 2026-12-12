@@ -1,0 +1,28 @@
+name: Feature
+description: A goal the maintainer plans, built as tasks that are its sub-issues.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A feature links its plan and never copies it: the content lives in the specs. Its tasks are added as
+        sub-issues once their spec is merged. The maintainer sets its priority and closes it.
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: Two sentences - what the feature is for and when it is done.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: >-
+        The roadmap section, the specs (a link to the spec PR while it is not merged) and the ids of the mockups.
+      placeholder: |
+        - Roadmap:
+        - Specs:
+        - Mockups:
+    validations:
+      required: true

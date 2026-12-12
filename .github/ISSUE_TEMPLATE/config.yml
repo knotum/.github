@@ -1,0 +1,3 @@
+# On the web every issue starts from a form, so that it has its type: a blank issue has none, and GitHub cannot
+# require one. An issue opened through the API or `gh` sets its type itself (`gh issue create --type Task`).
+blank_issues_enabled: false

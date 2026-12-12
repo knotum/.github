@@ -1,0 +1,33 @@
+name: Task
+description: One slice of a merged spec, built by one pull request - or a stack, if it outgrows one review.
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Only what a task asks for is built. Link the spec slice and never copy its text: the slice's acceptance
+        criteria are the task's. Add the task as a sub-issue of its feature.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The outcome in one or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: slice
+    attributes:
+      label: Spec slice
+      description: The spec and the slice, for example `docs/specs/billing.md`, P0-3.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Only what the slice leaves open - what is out, and which task covers it.
+  - type: textarea
+    id: gotchas
+    attributes:
+      label: Gotchas
+      description: Traps known in advance - a file shared with a parallel task, a generated file, a slow test.
