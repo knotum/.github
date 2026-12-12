@@ -1,4 +1,4 @@
-<!-- Title: a conventional commit subject, at most 72 characters. It becomes the squash commit on main. -->
+<!-- Title: a conventional commit subject. It becomes the squash commit on main. -->
 <!-- This body records the change for any reader, in neutral wording; it addresses no one. Everything above
      <details> must be readable in under a minute by someone who has not read the spec, and anything a reader
      must know before merging goes there, never only inside. -->
