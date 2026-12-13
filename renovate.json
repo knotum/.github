@@ -5,7 +5,8 @@
     "customManagers:githubActionsVersions",
     "security:minimumReleaseAgePypi",
     ":timezone(Europe/Berlin)",
-    ":semanticCommitTypeAll(chore)"
+    ":semanticCommitTypeAll(chore)",
+    ":prHourlyLimitNone"
   ],
   "ignorePresets": [":pinDevDependencies"],
   "schedule": ["* * * * 1"],
