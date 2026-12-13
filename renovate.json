@@ -8,7 +8,11 @@
     ":semanticCommitTypeAll(chore)"
   ],
   "ignorePresets": [":pinDevDependencies"],
-  "schedule": ["before 6am on monday"],
+  "schedule": ["* * * * 1"],
+  "lockFileMaintenance": {
+    "description": "config:best-practices brings its own lock-file window (Monday before 4am); keep it in step with the schedule above",
+    "schedule": ["* * * * 1"]
+  },
   "postUpdateOptions": ["pnpmDedupe"],
   "hostRules": [
     {
