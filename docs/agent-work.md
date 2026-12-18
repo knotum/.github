@@ -19,7 +19,8 @@ This repository is public. Use synthetic data only: no real data about students,
 and if real personal data shows up in a file or an output, stop and report it without repeating it. Never read
 .env files (only *.example) and never print secrets or environment variables. Send no code, data or internal
 details to external services, and call no live system. Never merge, tag, release or change repository settings.
-Write everything for the repository in English, add no AI attribution lines and name no person.
+Write in English and name no person. Keep AI attribution out of commits. Report model roles and work only
+under AI Contributions in the PR body. Never guess a model.
 ```
 
 ## Handoff
