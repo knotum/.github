@@ -1,57 +1,98 @@
-<!-- Title: a conventional commit subject. It becomes the squash commit on main. -->
-<!-- This body records the change for any reader, in neutral wording; it addresses no one. Everything above
-     <details> is read in about 30 seconds by someone who has not read the spec:
-     - at most about 15 lines of text (headings not counted), one sentence per line or bullet;
-     - plain words: no slice or step codes (A3, C2) and no internal terms without a few words saying what they are;
-     - no enumerations: never list type names, field names, error codes or test files above <details>; give the
-       count or the one that matters, and the full list in <details>.
-     Anything a reader must know before merging goes above <details>, never only inside. -->
+## ELI5
 
-Fixes #<!-- the task or bug this PR completes. "Part of #n" instead when the PR leaves its issue open: a spec
-     PR (its feature), a PR inside a stack. In another repo: knotum/<repo>#n. -->
+<!-- Explain this change in simple, everyday language.
+     Assume the reader has no technical background.
+     Avoid jargon and implementation details. -->
 
-<!-- One or two sentences, no label: what the change does and what it is for. No status, no file names, no
-     unverified claims ("robust", "backward compatible"). -->
+## Problem
 
-## Impact
-<!-- What users or developers notice, breaking changes first, at most three bullets; "None." if nothing. -->
+<!-- What goes wrong today, for whom, and why does it matter? -->
 
-## Not done
-<!-- What the issue asks for that this PR leaves open, and why, one bullet each; drop the section if none. -->
+## What Changed
 
-## Look at
-<!-- Review: deep only, at most two bullets, each a file and one sentence; drop the section otherwise. -->
+<!-- Describe the behaviour before and after the change,
+     the mechanism behind it and the scope of the change. -->
 
-## Depends on
-<!-- PRs or steps this needs, merge or release order; drop the section if none. -->
+## Why
 
-<!-- Open questions stay in this PR, in the three blocks below; drop a block that is empty. While a question is
-     open the PR stays a draft with the label needs-answers. Once every answer is worked in, the label goes and a
-     comment says "All questions answered and worked in, ready for review". -->
+<!-- Why this approach? What alternatives did you consider?
+     What trade-offs did you accept? -->
 
-## Decide
-<!-- Only money, legal texts and what families see, with genuinely open paths; about five at most. Each item has
-     exactly this shape, the options and the reasoning go into a review comment on its spec or code line:
-1. **The question in plain words, one line?** Proposal: the answer, because the reason in one clause. [Options](link)
--->
+## Decisions
 
-## Proposals
-<!-- One line each, checked in advance: unchecking a line means "no". -->
-- [x]
+<!-- Separate open questions from decisions already made.
+     Give reasons for choices and recommendations for open questions.
+     Include dependencies and required merge order where applicable.
+     Omit this section if empty. -->
 
-## Decided by the agent
-<!-- Reversible points the agent decided ("Decide yourself" in AGENTS.md), for information: one line each, the
-     decision and its reason, at most five; any further ones go into <details>. -->
+## Linked Issue
 
-<details><summary>Details</summary>
+<!-- Use Fixes for completed issues and Part of for partial work.
+     Keep the issue reference on its own line. Link the relevant spec where applicable. -->
 
-### Why
-### What changed
-<!-- Only what the diff and the spec do not show. Full lists (types, fields, error codes) go here. -->
-### Tests
-<!-- Added tests by title, deleted tests and why. -->
-### How it was checked
+Fixes #
 
-</details>
+## Visual Proof
 
-`Review: deep | evidence` `Tests: +N / −M` `Spec: <file or none>` `Docs: <files or none>`
+<!-- Attach before and after screenshots, videos or rendered
+     documents for visible changes. Use synthetic data only.
+     Omit this section if not applicable. -->
+
+## Testing
+
+<!-- How was this verified? Include commands, results,
+     reproducible manual checks and remaining gaps.
+     Name added tests and explain any removals.
+     Remove checklist items that do not apply. -->
+
+- [ ] Verified the changed behaviour locally
+- [ ] Added or updated tests where coverage was missing
+- [ ] Confirmed new regression tests detect the original failure
+
+## Performance
+
+<!-- Does this change increase resource usage, latency,
+     database queries, rendering work or external calls?
+     Consider scale and frequently executed paths.
+     Explain how you assessed the impact. -->
+
+None, because
+
+## Risk
+
+<!-- What could break, and for whom?
+     Consider data integrity, privacy, permissions, money,
+     compatibility and irreversible changes.
+     How would we recover? Choose one level below. -->
+
+**Level:** Low / Medium / High
+
+## Review
+
+<!-- Choose one review level. Summarise review findings,
+     corrections made and any remaining concerns.
+     Follow the repository's review requirements. -->
+
+`Review: evidence | deep`
+
+## AI Contributions
+
+<!-- List the models involved and their responsibilities.
+     Include planning, implementation, independent reviews
+     and significant revisions where applicable.
+     Never guess model identities. Omit this section if no AI was involved. -->
+
+| Role | Model | Contribution |
+| --- | --- | --- |
+
+## Checklist
+
+<!-- Only check items that were actually verified.
+     Remove items that do not apply. -->
+
+- [ ] The change is focused and within scope
+- [ ] The implementation follows the agreed spec
+- [ ] Security and privacy implications were considered
+- [ ] Performance and backwards compatibility were considered
+- [ ] Relevant documentation and spec progress are up to date
+- [ ] Required checks passed
