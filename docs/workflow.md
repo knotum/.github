@@ -16,13 +16,13 @@ reproduce it. Anyone may report one.
 ## The board
 
 On the [project](https://github.com/orgs/knotum/projects/1), status describes progress. The maintainer sets
-priority and assigns a task, a set of issues or a phase in the session. A board status, issue comment or
-merged spec alone grants no permission to start.
+priority and assigns a task, a set of issues or a phase in the session. A board status, assignee, issue
+comment or merged spec alone grants no permission to start. The triage action sets the author as assignee.
 
 | Status | When to use it |
 | --- | --- |
 | Todo | Work has not started. Leave unrelated tasks alone. |
-| In progress | When starting an assigned task, set this if needed, even before a PR exists. |
+| In progress | When starting a task the maintainer assigned in the session, set this if the item is on the board and still _Todo_, even before a PR exists. |
 | Done | The project handles completion when the issue closes. Check that the task is actually complete. |
 
 There is no intermediate approval step on the board. In repositories with project intake, the shared
