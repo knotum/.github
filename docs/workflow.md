@@ -17,7 +17,7 @@ reproduce it. Anyone may report one.
 
 On the [project](https://github.com/orgs/knotum/projects/1), status describes progress. The maintainer sets
 priority and assigns a task, a set of issues or a phase in the session. A board status, assignee, issue
-comment or merged spec alone grants no permission to start. The triage action sets the author as assignee.
+comment or merged spec alone grants no permission to start. The triage action assigns new items to their author.
 
 | Status | When to use it |
 | --- | --- |
