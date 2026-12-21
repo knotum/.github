@@ -53,11 +53,13 @@ It does not decide which work to start.
 Use _Decisions_ directly after _Why_. Omit it when empty. Keep each question in the PR where it
 arises and link to it from other PRs. Never put questions in commits or a separate file.
 
-- Label open questions clearly. Give a recommendation and link to the relevant line with the options
+- List questions under **Open**. Give a recommendation and link to the relevant line with the options
   when useful. Do not submit a formal review to ask a question. Follow the repository's decision
   boundaries. For example, API and Site reserve choices about money, legal text and family-facing
   changes for the maintainer.
-- Separate settled choices from questions and give the reason for each. Include any dependencies and
+- List actions only the maintainer can take under **Open** too, such as a repository setting.
+  An action alone needs no `needs-answers` label.
+- List settled choices under **Decided** with the reason for each. Include any dependencies and
   required merge order. Update the section as answers are worked in.
 
 Prefix every agent comment with `<!-- agent -->`. Under a shared login only unmarked replies from the

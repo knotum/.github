@@ -20,10 +20,15 @@
 
 ## Decisions
 
-<!-- Separate open questions from decisions already made.
-     Give reasons for choices and recommendations for open questions.
-     Include dependencies and required merge order where applicable.
-     Omit this section if empty. -->
+<!-- Open: questions with a recommendation for each, and actions
+     only the maintainer can take.
+     Decided: choices already made with reasons, dependencies
+     and required merge order.
+     Remove a label with nothing below it. Omit this section if empty. -->
+
+**Open:**
+
+**Decided:**
 
 ## Linked Issue
 
@@ -80,7 +85,8 @@ None, because
 <!-- List the models involved and their responsibilities.
      Include planning, implementation, independent reviews
      and significant revisions where applicable.
-     Never guess model identities. Omit this section if no AI was involved. -->
+     Write "Unknown" for a model you cannot verify. Never guess.
+     Omit this section if no AI was involved. -->
 
 | Role | Model | Contribution |
 | --- | --- | --- |
