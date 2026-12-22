@@ -1,0 +1,69 @@
+# From an issue to a merge
+
+A spec records the decisions. An issue tracks the work. A pull request shows the result and the evidence
+for it. Link between them so a change of plan has one place to update.
+
+## Issues
+
+Use the [issue forms](../.github/ISSUE_TEMPLATE/). A **Feature** describes an outcome that can stand on its own.
+The maintainer opens and closes it. An agent may open one at the maintainer's request.
+
+For a larger change, start with a [spec](spec-pattern.md) PR linked to the Feature. Once it lands, open one
+**Task** per slice as a sub-issue, for example `gh issue create --type Task --parent <feature>`.
+Name the slice and link its acceptance criteria. A **Bug** records a deviation from a contract and how to
+reproduce it. Anyone may report one.
+
+## The board
+
+On the [project](https://github.com/orgs/knotum/projects/1), status describes progress. The maintainer sets
+priority and assigns a task, a set of issues or a phase in the session. A board status, assignee, issue
+comment or merged spec alone grants no permission to start. The triage action assigns new items to their author.
+
+| Status | When to use it |
+| --- | --- |
+| Todo | Work has not started. Leave unrelated tasks alone. |
+| In progress | When starting a task the maintainer assigned in the session, set this if the item is on the board and still _Todo_, even before a PR exists. |
+| Done | The project handles completion when the issue closes. Check that the task is actually complete. |
+
+There is no intermediate approval step on the board. In repositories with project intake, the shared
+[triage action](https://github.com/knotum/workflows#calling-triageyml) adds items and sets project metadata.
+It does not decide which work to start.
+
+## Flow
+
+1. Read the issue, the local agent instructions and the linked slice. Check dependencies, existing work
+   and phase limits before claiming a task. Within the assignment, continue with unblocked slices.
+2. Create the branch from current `origin/main` with
+   `gh issue develop <n> --base main --name <type>/<slug> --checkout`. For a dependent PR, use the
+   preceding branch as the base. Use `gh stack` for stacks and restack after merges.
+3. Run the repository's checks. Update affected docs and tick only the criteria this PR meets.
+   Push the branch and open a draft using the [shared template](../PULL_REQUEST_TEMPLATE.md).
+4. Use a Conventional Commit title and a separate `Fixes #n` line when the PR completes the issue.
+   Otherwise use `Part of #n`, including for a spec or an intermediate PR. Include the
+   [review level and evidence](testing.md#review-and-evidence). The shared PR check also applies to reverts.
+5. Keep a draft with open questions labelled `needs-answers`. Continue work that does not depend on them.
+   After incorporating all answers, remove the label and comment “All questions answered and worked in,
+   ready for review” with the agent marker below.
+6. The maintainer marks the PR **Ready for review**, reviews and squash-merges it. This is separate from task
+   status. Confirm the closing issue link after merge, especially for a stack.
+7. For unfinished work that changes hands, follow the [handoff rule](agent-work.md#handoff).
+
+## Open questions in a PR
+
+Keep each question where it arises. Link to it from other PRs. Never put questions in commits or a separate file.
+
+- **Decide** is for genuinely open choices that are hard to reverse. Follow the repository's decision
+  boundaries. For example, API and Site reserve decisions about money, legal text and family-facing changes
+  for the maintainer. Limit the list to about five. Link each question to one inline comment with options
+  and a recommendation on the relevant line. Do not submit a formal review.
+- **Proposals** contains one pre-checked line per suggestion. Only the maintainer can uncheck one to decline it.
+- **Decided by the agent** records reversible defaults and their reasons. Put details below the summary.
+
+Prefix every agent comment with `<!-- agent -->`. Under a shared login only unmarked replies from the
+maintainer count as their answers. A design answer settles what to build. Only the maintainer in the
+session can authorize an action.
+
+## Why
+
+Assigning the work once keeps the board accurate without a second approval. The PR holds decisions next to
+the change. Another contributor should be able to resume from those links without reconstructing a chat.
