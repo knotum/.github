@@ -69,9 +69,13 @@ session can authorize an action.
 ## Writing the PR
 
 Keep each section proportionate to the change. Explain the outcome in everyday language under _ELI5_.
-For visible changes, show the before and after using synthetic data. Report actual checks under
-_Testing_ and findings under _Review_. The risk level describes potential harm. The review level
-follows the repository's review rules. Check only verified items in either checklist.
+Everything from _ELI5_ to _Decisions_ is at most about 15 lines in total, one plain sentence per line
+without internal codes, and long lists and logs in any section go into a `<details>` block with the
+conclusion visible. Before opening the PR, check whether the change leaves any docs, spec or `AGENTS.md`
+outdated or missing, fix that in the PR and mention docs under _What Changed_ only if something is
+deliberately left open. For visible changes, show the before and after using synthetic data. Report
+actual checks under _Testing_ and findings under _Review_. The risk level describes potential harm.
+The review level follows the repository's review rules.
 
 When AI contributed, record roles, models and concrete work under _AI Contributions_ in the PR body.
 Use “Unknown” when the model cannot be verified. Name no person. Keep attribution and co-author

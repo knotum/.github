@@ -1,3 +1,8 @@
+<!-- Everything from "ELI5" to "Decisions" is at most about 15 lines in total,
+     one sentence per line, in plain words, without internal codes (A3, C2).
+     Long lists and logs in any section go into a <details> block;
+     the conclusion stays visible. -->
+
 ## ELI5
 
 <!-- Explain this change in simple, everyday language.
@@ -11,7 +16,10 @@
 ## What Changed
 
 <!-- Describe the behaviour before and after the change,
-     the mechanism behind it and the scope of the change. -->
+     the mechanism behind it and the scope of the change.
+     Before opening the PR, check whether this change makes any docs, spec or
+     AGENTS.md outdated, or needs docs that do not exist yet. Fix that in this PR.
+     Mention docs here only if something is deliberately left open. -->
 
 ## Why
 
@@ -47,21 +55,15 @@ Fixes #
 
 <!-- How was this verified? Include commands, results,
      reproducible manual checks and remaining gaps.
-     Name added tests and explain any removals.
-     Remove checklist items that do not apply. -->
-
-- [ ] Verified the changed behaviour locally
-- [ ] Added or updated tests where coverage was missing
-- [ ] Confirmed new regression tests detect the original failure
+     Name added tests and explain any removals. -->
 
 ## Performance
 
 <!-- Does this change increase resource usage, latency,
      database queries, rendering work or external calls?
      Consider scale and frequently executed paths.
-     Explain how you assessed the impact. -->
-
-None, because
+     Explain how you assessed the impact.
+     Omit this section when there is no relevant impact. -->
 
 ## Risk
 
@@ -90,15 +92,3 @@ None, because
 
 | Role | Model | Contribution |
 | --- | --- | --- |
-
-## Checklist
-
-<!-- Only check items that were actually verified.
-     Remove items that do not apply. -->
-
-- [ ] The change is focused and within scope
-- [ ] The implementation follows the agreed spec
-- [ ] Security and privacy implications were considered
-- [ ] Performance and backwards compatibility were considered
-- [ ] Relevant documentation and spec progress are up to date
-- [ ] Required checks passed

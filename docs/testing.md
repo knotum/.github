@@ -21,7 +21,7 @@ Temporary probes can help diagnose a problem without becoming permanent tests.
 
 Use the repository's commands, test budget and risk categories. A PR that adds more test lines than
 implementation lines gives a short reason. Under _Testing_ in the [PR template](../PULL_REQUEST_TEMPLATE.md),
-list added cases by title and explain each removal. Omit inapplicable checklist items.
+list added cases by title and explain each removal.
 
 - `Review: deep` requires a session that did not write the change to check it before maintainer review.
   Record its conclusion, any fixes and remaining gaps under _Review_.
