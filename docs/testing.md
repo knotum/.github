@@ -20,14 +20,14 @@ Temporary probes can help diagnose a problem without becoming permanent tests.
 ## Review and evidence
 
 Use the repository's commands, test budget and risk categories. A PR that adds more test lines than
-implementation lines gives a short reason. Report `Tests: +N / −M cases`, added titles, and deleted
-cases with reasons in the [PR template](../PULL_REQUEST_TEMPLATE.md).
+implementation lines gives a short reason. Under _Testing_ in the [PR template](../PULL_REQUEST_TEMPLATE.md),
+list added cases by title and explain each removal.
 
 - `Review: deep` requires a session that did not write the change to check it before maintainer review.
-  Record its conclusion, any fixes and remaining gaps.
+  Record its conclusion, any fixes and remaining gaps under _Review_.
 - `Review: evidence` follows the repository's rule for a self-review or a short independent review.
 
-Under _How it was checked_, give the commands run, counts of passed, failed and skipped cases, and gaps.
+Under _Testing_, give the commands run, counts of passed, failed and skipped cases, and gaps.
 When a mutation probe is required, deliberately break the guarded property, confirm the expected failure,
 restore the code and rerun. Record both results. Never commit the mutation.
 

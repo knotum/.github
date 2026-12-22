@@ -50,18 +50,36 @@ It does not decide which work to start.
 
 ## Open questions in a PR
 
-Keep each question where it arises. Link to it from other PRs. Never put questions in commits or a separate file.
+Use _Decisions_ directly after _Why_. Omit it when empty. Keep each question in the PR where it
+arises and link to it from other PRs. Never put questions in commits or a separate file.
 
-- **Decide** is for genuinely open choices that are hard to reverse. Follow the repository's decision
-  boundaries. For example, API and Site reserve decisions about money, legal text and family-facing changes
-  for the maintainer. Limit the list to about five. Link each question to one inline comment with options
-  and a recommendation on the relevant line. Do not submit a formal review.
-- **Proposals** contains one pre-checked line per suggestion. Only the maintainer can uncheck one to decline it.
-- **Decided by the agent** records reversible defaults and their reasons. Put details below the summary.
+- List questions under **Open**. Give a recommendation and link to the relevant line with the options
+  when useful. Do not submit a formal review to ask a question. Follow the repository's decision
+  boundaries. For example, API and Site reserve choices about money, legal text and family-facing
+  changes for the maintainer.
+- List actions only the maintainer can take under **Open** too, such as a repository setting.
+  An action alone needs no `needs-answers` label.
+- List settled choices under **Decided** with the reason for each. Include any dependencies and
+  required merge order. Update the section as answers are worked in.
 
 Prefix every agent comment with `<!-- agent -->`. Under a shared login only unmarked replies from the
 maintainer count as their answers. A design answer settles what to build. Only the maintainer in the
 session can authorize an action.
+
+## Writing the PR
+
+Keep each section proportionate to the change. Explain the outcome in everyday language under _ELI5_.
+Everything from _ELI5_ to _Decisions_ is at most about 15 lines in total, one plain sentence per line
+without internal codes, and long lists and logs in any section go into a `<details>` block with the
+conclusion visible. Before opening the PR, check whether the change leaves any docs, spec or `AGENTS.md`
+outdated or missing, fix that in the PR and mention docs under _What Changed_ only if something is
+deliberately left open. For visible changes, show the before and after using synthetic data. Report
+actual checks under _Testing_ and findings under _Review_. The risk level describes potential harm.
+The review level follows the repository's review rules.
+
+When AI contributed, record roles, models and concrete work under _AI Contributions_ in the PR body.
+Use “Unknown” when the model cannot be verified. Name no person. Keep attribution and co-author
+trailers out of commits. Omit the section when no AI contributed.
 
 ## Why
 
