@@ -23,7 +23,7 @@ a phase in the session. A status, assignee, issue comment or merged spec alone g
 | --- | --- |
 | Backlog | The default for a new issue. It is not planned yet. |
 | Todo | The maintainer planned it as upcoming work. Leave unrelated tasks alone. Assigning a person also moves an issue here from _Backlog_. |
-| In progress | Work has started. A linked draft PR sets it. Set it by hand when starting an assigned task without a PR. |
+| In progress | Work has started. Set it on the issue when starting an assigned task. A linked draft PR should set it too, but check it after opening the PR. |
 | In review | A linked PR is ready for review. GitHub sets it. |
 | Done | GitHub sets it when the issue closes as completed. Check that the task is actually complete. |
 
