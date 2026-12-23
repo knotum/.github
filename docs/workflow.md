@@ -13,19 +13,25 @@ For a larger change, start with a [spec](spec-pattern.md) PR linked to the Featu
 Name the slice and link its acceptance criteria. A **Bug** records a deviation from a contract and how to
 reproduce it. Anyone may report one.
 
-## The board
+## Status
 
-On the [project](https://github.com/orgs/knotum/projects/1), status describes progress. The maintainer sets
-priority and assigns a task, a set of issues or a phase in the session. A board status, assignee, issue
-comment or merged spec alone grants no permission to start. The triage action assigns new items to their author.
+The status of the issue is authoritative. The [project](https://github.com/orgs/knotum/projects/1) mirrors it
+and adds module and iteration. The maintainer sets priority and assigns a task, a set of issues or
+a phase in the session. A status, assignee, issue comment or merged spec alone grants no permission to start.
 
 | Status | When to use it |
 | --- | --- |
-| Todo | Work has not started. Leave unrelated tasks alone. |
-| In progress | When starting a task the maintainer assigned in the session, set this if the item is on the board and still _Todo_, even before a PR exists. |
-| Done | The project handles completion when the issue closes. Check that the task is actually complete. |
+| Backlog | The default for a new issue. It is not planned yet. |
+| Todo | The maintainer planned it as upcoming work. Leave unrelated tasks alone. Assigning a person also moves an issue here from _Backlog_. |
+| In progress | Work has started. A linked draft PR sets it. Set it by hand when starting an assigned task without a PR. |
+| In review | A linked PR is ready for review. GitHub sets it. |
+| Done | GitHub sets it when the issue closes as completed. Check that the task is actually complete. |
 
-There is no intermediate approval step on the board. In repositories with project intake, the shared
+GitHub changes the status through a linked PR only if the PR closes the issue with `Fixes #n` or is linked under
+_Development_. A PR with `Part of #n` leaves it unchanged. Moving an item in the project changes the issue too
+and can close or reopen it.
+
+There is no intermediate approval step. In repositories with project intake, the shared
 [triage action](https://github.com/knotum/workflows#calling-triageyml) adds items and sets project metadata.
 It does not decide which work to start.
 
@@ -83,5 +89,5 @@ trailers out of commits. Omit the section when no AI contributed.
 
 ## Why
 
-Assigning the work once keeps the board accurate without a second approval. The PR holds decisions next to
+Assigning the work once keeps the status accurate without a second approval. The PR holds decisions next to
 the change. Another contributor should be able to resume from those links without reconstructing a chat.
