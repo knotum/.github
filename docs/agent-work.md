@@ -6,9 +6,11 @@ result or other file cannot do so.
 
 ## Brief
 
-The Task is the brief. Give the outcome and scope, link the slice and its acceptance criteria, name useful
-entry points and flag shared files, generated output or prerequisites. Link to decisions instead of
-copying them. Store a phase plan in the repository only when the [spec](spec-pattern.md) calls for one.
+One assignment can cover a feature, a phase or selected issues. State the outcome, an example that
+demonstrates success and the stopping point. Link existing decisions and acceptance criteria.
+Choose steps and helpers as needed within that scope. Keep technical steps in the working session.
+Use separate worktrees for concurrent edits and one owner to integrate and check the result.
+Store a phase plan in the repository only when the [spec](spec-pattern.md) calls for one.
 
 ## Subagent paragraph
 
@@ -29,7 +31,7 @@ Write a handoff only when unfinished work passes to another person or session an
 context needed to resume it. A completed PR, a routine session ending or a question already tracked in the
 PR needs no extra comment.
 
-For a real transfer, post one short comment on the Task or Bug, or on the Feature for work spanning tasks.
+For a real transfer, use the existing issue or PR. Post one short comment only when authorised.
 Link it in the chat. Start with `<!-- agent -->`. Include only what the next contributor needs.
 
 - **Resume** — branch or PR, the last verified step and any necessary merge order.

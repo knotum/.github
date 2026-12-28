@@ -1,11 +1,12 @@
 # Contributing to knotum
 
-Start with the issue in the repository you are changing. Its linked spec defines the scope and acceptance
-criteria. The repository's README and agent guide cover local setup, checks and safety boundaries.
+Start with the outcome, how to check it and where to stop. A single issue can cover work in several
+repositories. Each repository's README and agent guide cover local setup, checks and safety boundaries.
 
 | When you need to… | Read |
 | --- | --- |
 | Pick up a task, ask a question or submit a change | [Workflow](docs/workflow.md) |
+| See what needs a decision or a review | [Review overview](docs/workflow.md#review-overview) |
 | Brief an agent or transfer unfinished work | [Agent work](docs/agent-work.md) |
 | Plan a feature and split it into reviews | [Spec pattern](docs/spec-pattern.md) |
 | Decide whether to add a test | [Testing](docs/testing.md) |

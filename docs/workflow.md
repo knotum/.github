@@ -8,24 +8,27 @@ for it. Link between them so a change of plan has one place to update.
 Use the [issue forms](../.github/ISSUE_TEMPLATE/). A **Feature** describes an outcome that can stand on its own.
 The maintainer opens and closes it. An agent may open one at the maintainer's request.
 
-For a larger change, start with a [spec](spec-pattern.md) PR linked to the Feature. Once it lands, open one
-**Task** per slice as a sub-issue, for example `gh issue create --type Task --parent <feature>`.
-Name the slice and link its acceptance criteria. A **Bug** records a deviation from a contract and how to
-reproduce it. Anyone may report one.
+One issue can cover several PRs across repositories. For a larger change, link a [spec](spec-pattern.md)
+PR to the Feature first. Keep implementation steps in the working session. A merged spec never triggers
+automatic task creation. Reuse existing issues when they cover the work.
+
+Open a **Task** when the work needs its own priority, decision, handoff or later check. A **Bug** records
+a deviation from a contract and how to reproduce it. Anyone may report one. Fix defects within the
+assignment in the relevant PR. Follow local permissions for issue and PR writes.
 
 ## Status
 
 The status of the issue is authoritative. The [project](https://github.com/orgs/knotum/projects/1) mirrors it
-and adds module and iteration. The maintainer sets priority and assigns a task, a set of issues or
-a phase in the session. A status, assignee, issue comment or merged spec alone grants no permission to start.
+and adds module and iteration. The maintainer sets priority and assigns an outcome, a phase or selected
+issues in the session. A status, assignee, issue comment or merged spec alone grants no permission to start.
 
 | Status | When to use it |
 | --- | --- |
 | Backlog | The default for a new issue. It is not planned yet. |
 | Todo | The maintainer planned it as upcoming work. Leave unrelated tasks alone. Assigning a person also moves an issue here from _Backlog_. |
-| In progress | Work has started. Set it on the issue when starting an assigned task. A linked draft PR should set it too, but check it after opening the PR. |
+| In progress | When assigned work starts, check the issue status. Update it if authorised, otherwise flag any mismatch to the owner. |
 | In review | A linked PR is ready for review. GitHub sets it. |
-| Done | GitHub sets it when the issue closes as completed. Check that the task is actually complete. |
+| Done | GitHub sets it when the issue closes as completed. The maintainer closes a Feature after checking the whole outcome. |
 
 GitHub changes the status through a linked PR only if the PR closes the issue with `Fixes #n` or is linked under
 _Development_. A PR with `Part of #n` leaves it unchanged. Moving an item in the project changes the issue too
@@ -37,22 +40,38 @@ It does not decide which work to start.
 
 ## Flow
 
-1. Read the issue, the local agent instructions and the linked slice. Check dependencies, existing work
-   and phase limits before claiming a task. Within the assignment, continue with unblocked slices.
-2. Create the branch from current `origin/main` with
-   `gh issue develop <n> --base main --name <type>/<slug> --checkout`. For a dependent PR, use the
-   preceding branch as the base. Use `gh stack` for stacks and restack after merges.
+1. Read the local instructions and the relevant issue and spec. Check existing branches and PRs, including
+   drafts and references in PR bodies. Choose the steps within the assignment. Respect prerequisites
+   and stopping points. Pause work that depends on an unanswered question and continue independent work.
+2. Branch from current `origin/main`. Use `gh issue develop` when the PR should close a local Task or Bug.
+   For partial or cross-repository work, use a regular branch. Group or split changes for review.
+   If a change requires an unmerged PR, wait for it or use `gh stack` and restack after merges.
 3. Run the repository's checks. Update affected docs and tick only the criteria this PR meets.
    Push the branch and open a draft using the [shared template](../PULL_REQUEST_TEMPLATE.md).
-4. Use a Conventional Commit title and a separate `Fixes #n` line when the PR completes the issue.
-   Otherwise use `Part of #n`, including for a spec or an intermediate PR. Include the
+4. Use a Conventional Commit title. On its own line, use `Fixes #n` only to complete a Task or Bug.
+   Use `Part of #n` or `Part of owner/repo#n` for Features, specs or partial work. Include the
    [review level and evidence](testing.md#review-and-evidence). The shared PR check also applies to reverts.
-5. Keep a draft with open questions labelled `needs-answers`. Continue work that does not depend on them.
-   After incorporating all answers, remove the label and comment “All questions answered and worked in,
-   ready for review” with the agent marker below.
-6. The maintainer marks the PR **Ready for review**, reviews and squash-merges it. This is separate from task
-   status. Confirm the closing issue link after merge, especially for a stack.
+5. Where authorised, label drafts with questions `needs-answers`. Once the answers are applied, remove
+   the label and confirm in a comment with the marker below. Otherwise report the question or result
+   in the session.
+6. The maintainer marks the PR **Ready for review**, reviews and squash-merges it. After a merge,
+   verify that `Fixes` closed the intended issue and that shared Features stayed open.
 7. For unfinished work that changes hands, follow the [handoff rule](agent-work.md#handoff).
+
+## Review overview
+
+When asked what needs attention, read the [open product PRs including drafts](https://github.com/pulls?q=is%3Apr%20is%3Aopen%20repo%3Aknotum%2Fapi%20repo%3Aknotum%2Fsite%20repo%3Aknotum%2Fsheetsmith%20sort%3Aupdated-desc)
+or the requested repositories. Check current descriptions, comments, linked decisions and checks on the
+latest commit. Look beyond labels. A maintainer action may have no `needs-answers` label.
+
+Group by outcome, link the relevant PRs and report only what needs attention:
+
+- **Decide.** Ask a shared question once. Give the consequence, recommendation and what it unblocks.
+- **Review.** Say what changed, how to try it, what remains unverified and which PR comes first.
+- **Later.** Separate release or live checks from decisions needed to continue development.
+
+Call out a missed goal even when CI passes. Flag unavailable evidence and omit routine updates unless
+they require action. Return the overview in the session without posting, editing or starting work.
 
 ## Open questions in a PR
 
@@ -75,6 +94,7 @@ session can authorize an action.
 ## Writing the PR
 
 Keep each section proportionate to the change. Explain the outcome in everyday language under _ELI5_.
+Make any unmet goal visible here and give a concrete case the maintainer can check.
 Everything from _ELI5_ to _Decisions_ is at most about 15 lines in total, one plain sentence per line
 without internal codes, and long lists and logs in any section go into a `<details>` block with the
 conclusion visible. Before opening the PR, check whether the change leaves any docs, spec or `AGENTS.md`
