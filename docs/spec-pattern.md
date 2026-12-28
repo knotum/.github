@@ -1,7 +1,7 @@
 # Writing a spec
 
 A spec explains why a change exists, what has been decided and how a contributor can implement one
-reviewable slice at a time. Store it in the product's `docs/specs/`. Link the [Feature and Tasks](workflow.md#issues)
+reviewable change at a time. Store it in the product's `docs/specs/`. Link the [relevant issue](workflow.md#issues)
 to it. Use the local naming convention for decisions and slices and preserve existing identifiers.
 
 ## Shape
@@ -11,7 +11,7 @@ to it. Use the local naming convention for decisions and slices and preserve exi
 2. **Decisions and constraints.** Give each choice a stable identifier and a rationale. Separate verified
    behaviour from assumptions. State what was probed and how. Explain the target structure, interfaces
    and rules each slice must preserve.
-3. **Requirements.** Group slices into phases. State acceptance criteria that apply across the phase once
+3. **Requirements.** Group slices into phases when useful. State acceptance criteria that apply across a phase once
    and check them at its end.
 4. **Test contract.** Name the behaviours at risk and which layer checks each. The first slice of a new
    area records the contract in the local testing guide. See [testing](testing.md).
@@ -25,7 +25,7 @@ to it. Use the local naming convention for decisions and slices and preserve exi
 ```markdown
 **<id> – <outcome>** (after <prerequisite>)
 
-- _Technique_ — files, symbols and steps, with links to the relevant decisions.
+- _Technique_ — agreed constraints and useful starting points. Mark unverified approaches as suggestions.
 - _Check_ — what to inspect by hand, or “none visible”.
 - _Plan_ — link a phase plan only if one is needed.
 - _Tests_ — contract rows and layers, or “none” with a reason.
@@ -38,12 +38,11 @@ line numbers. Include any route, state, document or variant needed to reproduce 
 
 ## What makes a spec work for agents
 
-Aim for one PR per slice and roughly 400 lines to review, including tests. Respect the product's exclusions.
-Generated output, lock files and mechanical moves usually do not count. Many small files still take time
-to review. Split large requirements before implementation. Explain any later split and include tests for
-each part. Ask before combining slices.
+Size each PR around a change that can be checked and, where possible, reverted independently.
+Combine related slices or split a large one within the assignment. Keep prerequisites, approval points
+and acceptance criteria intact. Include tests with each change. Apply the strictest relevant review level.
 
-For an assigned sequence, stack dependent PRs. Use `feat` or `fix` for the slice that changes observable
+Stack only for a real dependency on an unmerged change. Use `feat` or `fix` for the PR that changes observable
 behaviour. Use the appropriate maintenance type for preparatory work. Mechanical moves can use an evidence
 review where permitted. Never downgrade review of money, authentication or data protection.
 
